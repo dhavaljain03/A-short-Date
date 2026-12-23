@@ -7,7 +7,14 @@ const STORY = [
   {scene:2, text:"Hold my hand, we're flying!", btn:"Let's go to our next point", wait:16},
   {scene:3, text:"Getting ready to land...", btn:"Take me to dinner", wait:9},
   {scene:4, text:"", serve:true, btn:"Cheers!", wait:26},
-  {scene:4, text:"Merry Christmas, cutie! Thank you for this date.", btn:"Play again", end:true}
+  {scene:4, text:"Our date picture!!❤️", btn:"Next", photo:"photo1.jpeg"},
+  {scene:4, text:"Girl: Dhavall Now what are we goona doo ??", btn:"Next", eaten:true},
+  {scene:4, text:"Boy: I wanted to take you to a very beautiful place, and I know youuu will absolutely LOVE this idea of mineee... You are a big fan of that place! 🙂‍↕️\n\nSo, my Princess, would you like to go there with meee? ❤️", ask:true, eaten:true},
+  {scene:1, text:"Boy: Are you ready for the ride again my Princess!!❤️👸", btn:"Next", ready:true},
+  {scene:1, text:"Girl: YESS BABBYYY❤️❤️❤️!!", btn:"Start the journey", ready:true},
+  {scene:5, text:"HOLD MY HAND WE ARE FLYING", btn:"Tithiiii we are almost at our destination❤️✨️", wait:20},
+  {scene:6, text:"Landing on our beach... 🏖️", btn:"Next", wait:8},
+  {scene:6, text:"Merry Christmas, cutie! Thank you for this date.", btn:"Play again", end:true}
 ];
 const WAITER = [
   "Welcome to our café! Your order is on the way.",
@@ -40,7 +47,7 @@ function group(p){const g=new THREE.Group();p.add(g);return g}
 // sky
 const pts=[];for(let i=0;i<900;i++){const a=Math.random()*6.28,b=Math.random()*1.4;pts.push(150*Math.cos(a)*Math.cos(b),150*Math.sin(b)-10,150*Math.sin(a)*Math.cos(b))}
 const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
-scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.7,fog:false})));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.7,fog:false}));scene.add(stars);
 
 function tex(size,draw){const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'));return new THREE.CanvasTexture(c)}
 const dot=tex(64,x=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
@@ -117,7 +124,7 @@ function gallop(sl,t){sl.deer.forEach((d,i)=>{d.position.y=Math.sin(t*6+i)*.2;d.
 make(10,g=>{land(g);const s=santa(g),flake=snow(g);return (t,dt)=>{flake(dt);s.arms[1].rotation.z=2.5+Math.sin(t*6)*.3}});
 make(11,g=>{land(g);const sl=sleigh(g);sl.position.set(-4,0,-3);const flake=snow(g);
   const me=boy(g),her=girl(g);me.position.set(1,0,2);
-  return (t,dt)=>{flake(dt);const walking=step>=3,k=walking?Math.min(t/3,1):0;
+  return (t,dt)=>{flake(dt);const walking=step>=3,k=STORY[step].ready?1:walking?Math.min(t/3,1):0;
     her.position.set(-1,0,2);her.rotation.y=1;
     me.position.set(3-2.6*k,walking&&k<1?Math.abs(Math.sin(t*8))*.2:0,2);me.rotation.y=walking?-1.4:0;
     me.legs.forEach((l,i)=>l.rotation.x=walking&&k<1?Math.sin(t*8+i*3.14)*.6:0)}});
@@ -188,9 +195,35 @@ make(9,g=>{
       const e=Math.min(Math.max((t-4.5-k*5)/1.4,0),1),ox=(k-1)*.4;
       const x=w.position.x+Math.sin(a)*.75+Math.cos(a)*ox,z=w.position.z+Math.cos(a)*.75-Math.sin(a)*ox;
       d.position.set(x+(to[k][0]-x)*e,1.33-.2*e+Math.sin(e*3.14)*.35,z+(to[k][1]-z)*e)});
-    tray.visible=t<16;
+    tray.visible=t<16;const eaten=!!STORY[step].eaten;dishes.forEach(d=>d.visible=!eaten);if(eaten)w.visible=false;
     if(STORY[step].serve){const line=WAITER[t<4.5?0:t<9.5?1:t<14.5?2:t<20?3:4];if($('cap').textContent!==line)$('cap').textContent=line}
   }});
+
+// day flight and beach
+function sea(p,w,h,y,z){const g=new THREE.PlaneGeometry(w,h,100,80);g.rotateX(-Math.PI/2);const base=Float32Array.from(g.attributes.position.array);
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x138fd1,roughness:.25,metalness:.15,flatShading:true}));m.position.set(0,y,z);p.add(m);
+  m.wave=time=>{const a=g.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3],q=base[i*3+2];a.setY(i,Math.sin(x*.35+time*1.6)*.25+Math.sin(q*.5+time*2.2)*.3+Math.sin((x+q)*.9+time*3)*.08)}a.needsUpdate=true};return m}
+make(15,g=>{const w=land(g),sl=sleigh(g);riders(sl);const clouds=cloudSet(g),flake=snow(g),ocean=sea(g,240,240,-40,0);let time=0;
+  const self=(t,dt)=>{time+=dt;
+    const k=Math.min(Math.max(t-3,0)/5,1),x=Math.min(Math.max((t-9)/9,0),1),d=x*x*(3-2*x);self.day=d;
+    w.position.y=-30*k*k;w.visible=k<.99;clouds(dt,25*(1-k));flake(d<.3?dt:0);g.children.forEach(o=>{if(o.isPoints)o.visible=d<.3});
+    ocean.visible=d>0;ocean.position.y=-40+29*d;ocean.wave(time);
+    sl.position.set(-3,Math.sin(t*1.5)*.4*k,0);sl.rotation.z=Math.sin(k*3.14)*.3;gallop(sl,t)};
+  return self});
+make(13,g=>{let time=0;const ocean=sea(g,240,140,-.5,-75);
+  box(g,80,1,30,0xfbf3e0,0,-.5,10);
+  const foam=new THREE.PlaneGeometry(80,.9,120,1);foam.rotateX(-Math.PI/2);const f=add(g,foam,0xffffff,0,.04,-5),base=Float32Array.from(foam.attributes.position.array);
+  [-8,9,13].forEach(x=>{const tr=group(g);tr.position.set(x,0,-2);tr.rotation.z=x<0?.15:-.15;add(tr,new THREE.CylinderGeometry(.18,.32,5,8),0x8a5a32,0,2.5,0);
+    for(let i=0;i<7;i++){const leaf=group(tr);leaf.position.y=5;leaf.rotation.y=i*.9;box(leaf,2.4,.06,.6,0x2f9a4a,1.1,-.2,0).rotation.z=-.3}});
+  const sl=sleigh(g);riders(sl);
+  return (t,dt)=>{time+=dt;ocean.wave(time);
+    const a=foam.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3];a.setZ(i,base[i*3+2]+Math.sin(time*1.3)*.9+Math.sin(x*.5+time)*.35)}a.needsUpdate=true;
+    const e=1-(1-Math.min(t/7,1))**3;sl.position.set(-14+11*e,10*(1-e),1);if(t<7)gallop(sl,t)}});
+const sunBall=new THREE.Mesh(new THREE.SphereGeometry(4,24,24),new THREE.MeshBasicMaterial({color:0xffe066,fog:false}));scene.add(sunBall);
+const night=new THREE.Color(0x2b4080),noon=new THREE.Color(0xbfe6ff);
+function sky(d){dome.material.uniforms.d.value=d;scene.fog.color.copy(night).lerp(noon,d);
+  stars.visible=moon.visible=glow.visible=d<.5;aurora.forEach(m=>{m.material.opacity=.6*(1-d);m.visible=d<1});
+  sunBall.visible=d>0;sunBall.position.set(10,8+18*d,-75);sun.intensity=.6+.4*d;lamp.visible=d<.5}
 
 // soft moonlight shadows
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -199,9 +232,9 @@ Object.assign(sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18});
 scenes.forEach(sc=>sc.g.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}}));
 
 // gradient sky
-const dome=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
+const dome=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.ShaderMaterial({uniforms:{d:{value:0}},side:THREE.BackSide,depthWrite:false,
   vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying float h;void main(){vec3 low=vec3(.17,.25,.50),mid=vec3(.05,.09,.27),top=vec3(.01,.02,.09);vec3 c=mix(low,mid,smoothstep(-.05,.3,h));gl_FragColor=vec4(mix(c,top,smoothstep(.3,.8,h)),1.);}'}));
+  fragmentShader:'uniform float d;varying float h;void main(){vec3 low=vec3(.17,.25,.50),mid=vec3(.05,.09,.27),top=vec3(.01,.02,.09);vec3 c=mix(low,mid,smoothstep(-.05,.3,h));c=mix(c,top,smoothstep(.3,.8,h));vec3 sunny=mix(vec3(.75,.9,1.),vec3(.2,.55,.95),smoothstep(0.,.5,h));gl_FragColor=vec4(mix(c,sunny,d),1.);}'}));
 dome.renderOrder=-1;scene.add(dome);scene.fog.color.set(0x2b4080);
 
 // northern lights
@@ -223,7 +256,8 @@ function go(i){
   if(s.scene!==cur||restart){age=0;ren.domElement.animate([{opacity:0},{opacity:1}],900);if(cur>=0)scenes[cur].g.visible=false;cur=s.scene;scenes[cur].g.visible=true;yaw=.3;zoom=1}
   if(!s.end) t=0;
   $('cap').textContent=s.text; $('btns').innerHTML='';
-  $('ui').classList.toggle('end',!!s.end);
+  $('ui').classList.toggle('end',!!(s.end||s.photo));
+  if(s.photo){const img=new Image();img.src=s.photo;img.alt='Add photo1.jpeg to the date folder';$('cap').prepend(img)}
 }
 function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('btns').append(b)}
 function buttons(){const s=STORY[step];
@@ -243,7 +277,7 @@ go(0);
 const clock=new THREE.Clock();
 (function loop(){requestAnimationFrame(loop);
   const dt=Math.min(clock.getDelta(),.05);t+=dt;age+=dt;shimmer(clock.elapsedTime);lamp.intensity=1+Math.sin(clock.elapsedTime*9)*.08;
-  scenes[cur].tick(t,dt);
+  scenes[cur].tick(t,dt);sky(cur===5?scenes[5].tick.day||0:cur===6?1:0);
   if(!$('btns').firstChild&&t>(STORY[step].wait||.5))buttons();
   const r=scenes[cur].dist*zoom*Math.max(1,.75/cam.aspect)*(1+.5*Math.exp(-age*1.3));
   cam.position.set(Math.sin(yaw+Math.sin(age*.2)*.18)*Math.cos(pitch)*r,1.5+Math.sin(pitch)*r,Math.cos(yaw+Math.sin(age*.2)*.18)*Math.cos(pitch)*r);
@@ -296,3 +330,5 @@ function intro(i){
   },30);
 }
 intro(0);
+
+css.textContent+=`#cap{white-space:pre-line;max-height:45vh;overflow-y:auto}#cap img{display:block;margin:0 auto 10px;max-width:100%;max-height:36vh;border-radius:14px}`;
