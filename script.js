@@ -1,20 +1,34 @@
 // ===== EDIT YOUR SCRIPT HERE (only the words inside quotes) =====
 const STORY = [
   {scene:0, text:"Santa: Welcome to The North Poleee, Princess!! 🎅❄️", btn:"Next"},
-  {scene:0, text:"Santa: Look, YOUR BOYY... YOUR BOYFRIEND!! is waiting for you over there ❤️", btn:"Bye SANTA 👋"},
+  {scene:0, text:"Santa: Look, YOUR DHAVALL... YOUR BOYFRIEND!! is waiting for you over there ❤️", btn:"Bye SANTA 👋"},
   {scene:1, text:"Welcome to the North Pole. Someone is waiting for you.", btn:"Start your journey"},
-  {scene:1, text:"Me: Will you come on a date with me?", ask:true, wait:3},
+  {scene:1, text:"Dhaval: Will you come on a date with me?", ask:true, wait:3},
   {scene:2, text:"Hold my hand, we're flying!", btn:"Let's go to our next point", wait:16},
   {scene:3, text:"Getting ready to land...", btn:"Take me to dinner", wait:9},
   {scene:4, text:"", serve:true, btn:"Cheers!", wait:26},
   {scene:4, text:"Our date picture!!❤️", btn:"Next", photo:"photo1.jpeg"},
-  {scene:4, text:"Girl: Dhavall Now what are we goona doo ??", btn:"Next", eaten:true},
-  {scene:4, text:"Boy: I wanted to take you to a very beautiful place, and I know youuu will absolutely LOVE this idea of mineee... You are a big fan of that place! 🙂‍↕️\n\nSo, my Princess, would you like to go there with meee? ❤️", ask:true, eaten:true},
-  {scene:1, text:"Boy: Are you ready for the ride again my Princess!!❤️👸", btn:"Next", ready:true},
-  {scene:1, text:"Girl: YESS BABBYYY❤️❤️❤️!!", btn:"Start the journey", ready:true},
+  {scene:4, text:"Tithii: Dhavall Now what are we goona doo ??", btn:"Next", eaten:true},
+  {scene:4, text:"Dhaval: I wanted to take you to a very beautiful place, and I know youuu will absolutely LOVE this idea of mineee... You are a big fan of that place! 🙂‍↕️\n\nSo, my Princess, would you like to go there with meee? ❤️", ask:true, eaten:true},
+  {scene:1, text:"Dhaval: Are you ready for the ride again my Princess!!❤️👸", btn:"Next", ready:true},
+  {scene:1, text:"Tithii: YESS BABBYYY❤️❤️❤️!!", btn:"Start the journey", ready:true},
   {scene:5, text:"HOLD MY HAND WE ARE FLYING", btn:"Tithiiii we are almost at our destination❤️✨️", wait:20},
-  {scene:6, text:"Landing on our beach... 🏖️", btn:"Next", wait:8},
-  {scene:6, text:"Merry Christmas, cutie! Thank you for this date.", btn:"Play again", end:true}
+  {scene:6, text:"Landing on our beach... 🏖️", btn:"Next", wait:8, act:"land"},
+  {scene:6, text:"Tithiiii: BABBYYY, ARE WE IN GOAAAA!!!!!! 🌴❤️", btn:"Next", act:"talk"},
+  {scene:6, text:"Dhaval: Yess myy LOVE we are in GOAAA!!!!⛱️", btn:"Next", act:"talk"},
+  {scene:6, text:"Bye bye sleigh, see you later! 🛷👋", btn:"Let's play!", wait:6, act:"leave"},
+  {scene:6, text:"Splash time!! 💦❤️", btn:"Let's build our home", wait:13, act:"swim"},
+  {scene:6, text:"", btn:"Next", wait:17, act:"build"},
+  {scene:6, act:"sunset", text:"Dhaval: I LOVE YOUU SOO MUCHHHH TITHIIIII!!!!!❤️❤️❤️", btn:"Tithiiii: I LOVE YOUU TOO ❤️", wait:6},
+  {scene:7, act:"evening", text:"Our cozy tent home 🏕️", btn:"Next", wait:13},
+  {scene:7, act:"evening2", text:"Dhaval: I know you are very tired🫠, let's sleep.... GOOD NIGHT MY LOVE ❤️❤️❤️", btn:"Tithiiii: GOOD NIGHT BABBYYY ❤️", wait:1},
+  {scene:7, act:"sleep", text:"Sweet dreams 🌙", btn:"Next", wait:10},
+  {scene:7, act:"morning", text:"", btn:"GOOD MORNING BABBYY!!❤️", wait:10},
+  {scene:7, act:"wake", text:"Tithiiii: GOOD MORNING BABBYYY!!!! ❤️", btn:"Next", wait:3},
+  {scene:7, act:"sit", text:"Dhaval: GOOD MORNING SWEETHEART ❤️", btn:"Next", wait:2},
+  {scene:7, act:"hug", text:"Dhaval: This was the BEST DAY of my entire lifeee! 🥹❤️ And I'm genuinely glad that I got to spend this precious time with youuu! 🫶✨❤️.... I LOVEE YOUU BABBBYYY!!!!❤️❤️❤️", btn:"Next", wait:2},
+  {scene:7, act:"gift", text:"Dhaval: Babbyy i got something for youu❤️, a special gift🎁", btn:"Open the letter 💌", wait:2},
+  {scene:7, act:"hug", letter:true, text:"", btn:"", wait:999}
 ];
 const WAITER = [
   "Welcome to our café! Your order is on the way.",
@@ -211,19 +225,126 @@ make(15,g=>{const w=land(g),sl=sleigh(g);riders(sl);const clouds=cloudSet(g),fla
     sl.position.set(-3,Math.sin(t*1.5)*.4*k,0);sl.rotation.z=Math.sin(k*3.14)*.3;gallop(sl,t)};
   return self});
 make(13,g=>{let time=0;const ocean=sea(g,240,140,-.5,-75);
-  box(g,80,1,30,0xfbf3e0,0,-.5,10);
-  const foam=new THREE.PlaneGeometry(80,.9,120,1);foam.rotateX(-Math.PI/2);const f=add(g,foam,0xffffff,0,.04,-5),base=Float32Array.from(foam.attributes.position.array);
-  [-8,9,13].forEach(x=>{const tr=group(g);tr.position.set(x,0,-2);tr.rotation.z=x<0?.15:-.15;add(tr,new THREE.CylinderGeometry(.18,.32,5,8),0x8a5a32,0,2.5,0);
-    for(let i=0;i<7;i++){const leaf=group(tr);leaf.position.y=5;leaf.rotation.y=i*.9;box(leaf,2.4,.06,.6,0x2f9a4a,1.1,-.2,0).rotation.z=-.3}});
-  const sl=sleigh(g);riders(sl);
-  return (t,dt)=>{time+=dt;ocean.wave(time);
-    const a=foam.attributes.position;for(let i=0;i<a.count;i++){const x=base[i*3];a.setZ(i,base[i*3+2]+Math.sin(time*1.3)*.9+Math.sin(x*.5+time)*.35)}a.needsUpdate=true;
-    const e=1-(1-Math.min(t/7,1))**3;sl.position.set(-14+11*e,10*(1-e),1);if(t<7)gallop(sl,t)}});
+  const cyl=(p,a,b,h,c,x,y,z)=>add(p,new THREE.CylinderGeometry(a,b,h,12),c,x,y,z);
+  box(g,80,1,30,0xd2a86e,0,-.5,10);box(g,80,.1,1.6,0xa98252,0,-.03,-4.3);
+  for(let i=0;i<260;i++)ball(g,.03+Math.random()*.05,i%9?0xb98f5a:0xfff1dc,Math.random()*30-15,0,Math.random()*18-4);
+  const foams=[0,1,2].map(n=>{const q=new THREE.PlaneGeometry(80,.7-n*.15,160,1);q.rotateX(-Math.PI/2);const m=add(g,q,0xffffff,0,.05,-5);m.material.transparent=true;m.base=Float32Array.from(q.attributes.position.array);return m});
+  [[-7,-2,1],[-9.5,4,-1],[7.5,-1,-1],[10,5,1],[-5,-4,1]].forEach(([x,z,d])=>{let px=x,py=0;
+    for(let i=0;i<9;i++){const a=d*i*.045;cyl(g,.2-i*.008,.25-i*.008,.7,i%2?0x8b6339:0x75512e,px,py+.33,z).rotation.z=-a;px+=Math.sin(a)*.62;py+=Math.cos(a)*.62}
+    for(let f=0;f<9;f++){const fr=group(g);fr.position.set(px,py+.1,z);fr.rotation.y=f*.7;let q=fr;
+      for(let k=0;k<5;k++){const seg=group(q);seg.position.x=k?.6:0;seg.rotation.z=k?-.24:.45;box(seg,.62,.05,.1,0x4d6b25,.3,0,0);
+        [-1,1].forEach(w=>box(seg,.22,.02,.7-k*.11,f%2?0x2e8b3d:0x3fa34a,.3,-.06,w*(.36-k*.05)).rotation.y=w*.5);q=seg}}
+    for(let c=0;c<5;c++)ball(g,.24,c%2?0x6f8f2a:0x7a4f24,px+Math.sin(c*1.26)*.3,py-.2,z+Math.cos(c*1.26)*.3)});
+  // beach toys
+  [0xe63946,0xffffff,0x1d7fd1,0xffd23f].forEach((c,i)=>add(g,new THREE.SphereGeometry(.5,8,12,i*1.57,1.57),c,4,.5,3));
+  cyl(g,.3,.22,.45,0xff5d8f,-4,.22,4);box(g,.08,.8,.08,0x2a9d8f,-3.5,.3,4.2).rotation.z=.7;box(g,.25,.3,.05,0x2a9d8f,-3.2,.08,4.2);
+  add(g,new THREE.TorusGeometry(.6,.2,10,20),0xff7b00,4.8,.2,0).rotation.x=1.57;
+  cyl(g,.06,.06,3,0xffffff,-4.5,1.5,0);cone(g,1.8,.7,0xe63946,-4.5,3.2,0,8);box(g,1.2,.05,2,0x48cae4,-4.5,.04,1);
+  [[2,5],[-1.5,6]].forEach(([x,z])=>cone(g,.3,.08,0xff8a5b,x,.05,z,5));
+  const dolphins=[0,1,2].map(i=>{const d=group(g);ball(d,.7,0x5f7f99,0,0,0).scale.set(2,.7,.7);ball(d,.55,0xdbe7ee,.15,-.15,0).scale.set(2,.55,.65);
+    cone(d,.3,.8,0x5f7f99,1.6,-.05,0).rotation.z=-1.57;cone(d,.3,.7,0x4d6b84,-.1,.6,0).rotation.z=.6;box(d,.5,.08,1.1,0x4d6b84,-1.5,0,0);d.scale.setScalar(1.3);return d});
+  const sl=sleigh(g);riders(sl);const seated=sl.children.slice(-2);
+  const him=boy(g),her=girl(g),pair=[him,her];
+  const splash=[];for(let i=0;i<40;i++)splash.push(ball(g,.09,0xffffff,0,-3,0));
+  // sand home
+  const sand=0xc4985c,dark=0x9a7240,lines=[];
+  [[0,-1.2,3,.08],[1.5,0,.08,2.4],[0,1.2,3,.08],[-1.5,0,.08,2.4],[0,0,.08,2.4],[.7,.3,1.5,.08]].forEach(([x,z,w,d])=>lines.push(box(g,w,.03,d,0x6e4f2a,x,.03,1+z)));
+  const home=group(g);home.position.z=1;
+  box(home,2.4,1.3,1.6,sand,0,.65,0);cone(home,1.8,1,dark,0,1.8,0,4).rotation.y=.785;
+  [-1.4,1.4].forEach(x=>{cyl(home,.42,.5,2,sand,x,1,.6);cone(home,.55,.8,dark,x,2.4,.6)});
+  box(home,.5,.75,.1,0x6e4f2a,0,.38,.83);[-.7,.7].forEach(x=>box(home,.35,.35,.1,0x6e4f2a,x,.8,.83));
+  box(home,.05,.8,.05,0x6e4f2a,0,2.6,0);box(home,.6,.35,.04,0xff4d6d,.3,2.8,0);
+  for(let i=0;i<9;i++)ball(home,.09,i%2?0xffffff:0xff8fab,i*.4-1.6,.08,1.35);
+  const shovel=box(g,.1,1,.1,0x2a9d8f,0,-3,0),pile=cone(g,.8,.7,sand,-3,.3,2);
+  const clamp=v=>Math.min(Math.max(v,0),1);
+  return (t,dt)=>{time+=dt;ocean.wave(time);const act=STORY[step].act;scenes[6].dist=act==='land'||act==='leave'?13:10;
+    foams.forEach((f,n)=>{const a=f.geometry.attributes.position,c=(time*.22+n/3)%1;f.material.opacity=Math.sin(c*3.14);
+      for(let i=0;i<a.count;i++){const x=f.base[i*3];a.setZ(i,f.base[i*3+2]-2+c*3+Math.sin(x*.4+n*2+time*.6)*.45+Math.sin(x*1.3+n)*.15)}a.needsUpdate=true});
+    dolphins.forEach((d,i)=>{const c=(time+i*.7)%8,q=c/2.2;d.visible=q<1;d.position.set(-9+i*4+q*7,-2+Math.sin(q*3.14)*5,-28-i*3);d.rotation.z=Math.cos(q*3.14)*1.1});
+    const k=act==='land'?1-Math.pow(1-clamp(t/7),3):1,away=act==='leave'?Math.max(t-1,0):0;
+    sl.visible=(act==='land'||act==='talk'||act==='leave')&&away<6;sl.position.set(-14+11*k+away*away*.7,10*(1-k)+away*away*.45,1);sl.rotation.z=Math.min(away*.1,.3);
+    if((act==='land'&&t<7)||away)gallop(sl,time);seated.forEach(r=>r.visible=act==='land');
+    pair.forEach((q,n)=>{q.visible=act!=='land';q.rotation.set(0,n?-.5:.5,0);q.position.set(n?1:-.2,0,3);q.legs.forEach(l=>l.rotation.x=0);q.arms.forEach((a,m)=>a.rotation.set(0,0,(m?1:-1)*.4))});
+    splash.forEach(b=>b.visible=false);shovel.visible=pile.visible=false;home.visible=false;lines.forEach(l=>l.visible=false);
+    if(act==='swim'){const run=clamp(t/3),dive=clamp((t-3)/1.2);
+      pair.forEach((q,n)=>{const side=n?1:-1,a=time*.9+n*3.14,swim=dive>=1;
+        q.position.set(swim?Math.cos(a)*1.6:side,swim?-1.05+Math.sin(time*4+n)*.15:Math.sin(dive*3.14)*2-dive*1.1+(run<1?Math.abs(Math.sin(t*9))*.2:0),swim?-8+Math.sin(a):3-run*9-dive*2);
+        q.rotation.set(Math.sin(dive*3.14)*-1.6,swim?-side*.9:3.14,0);
+        q.legs.forEach((l,m)=>l.rotation.x=run<1?Math.sin(t*9+m*3.14)*.8:0);
+        if(swim)q.arms.forEach((arm,m)=>arm.rotation.z=(m?1:-1)*(1.8+Math.sin(time*7+m*3+n)*.8))});
+      if(dive>=1)splash.forEach((b,i)=>{const c=(time*1.3+i*.137)%1,a=i*2.4;b.visible=true;b.position.set(Math.cos(a)*(1+c*1.8),-.4+Math.sin(c*3.14)*1.4,-8+Math.sin(a)*c*2)})}
+    if(act==='build'){const draw=clamp((t-1)/4),rise=clamp((t-6)/6),done=t>13;
+      lines.forEach((l,i)=>l.visible=rise<.3&&draw*6>i);home.visible=rise>0;home.scale.set(1,Math.max(rise,.01),1);
+      him.position.set(-2.6,done?Math.abs(Math.sin(time*6))*.4:-.25,2.2);her.position.set(done?2.6:2-Math.sin(t*1.5)*.5,done?Math.abs(Math.sin(time*6+1.5))*.4:-.2,2.4);
+      him.rotation.y=done?.3:1;her.rotation.y=done?-.3:-1;
+      if(!done){const swing=Math.sin(time*6);him.rotation.x=.25+swing*.12;her.rotation.x=.3;him.arms[1].rotation.x=-1+swing*.6;her.arms[0].rotation.x=-1+Math.sin(time*9)*.25;
+        shovel.visible=pile.visible=true;shovel.position.set(-1.8,.5+swing*.25,2.5);shovel.rotation.z=.6+swing*.4;pile.position.set(-3.8,.3,2.4);pile.scale.setScalar(.4+clamp(t/6));
+        splash.slice(0,14).forEach((b,i)=>{const c=(time+i/14)%1;b.visible=true;b.material.color.set(sand);b.position.set(-1.9-c*1.8,.2+Math.sin(c*3.14)*1.2,2.4+Math.sin(i)*.2)})}
+      else pair.forEach(q=>q.arms.forEach((a,m)=>a.rotation.z=(m?1:-1)*2.5));
+      if(STORY[step].text===''){const line=t<6?"Dhaval digs the sand while Tithiiii draws our home... ✏️":t<13?"Building our home together... 🏰":"Our beautiful home ❤️";if($('cap').textContent!==line)$('cap').textContent=line}}
+    const eve=act==='sunset';ocean.material.color.set(eve?0x9a4a6a:0x138fd1);ocean.material.emissive.set(eve?0x3a1408:0);
+    if(eve){if(t<.1){yaw=0;pitch=.2}home.visible=true;home.scale.set(1,1,1);home.position.x=-5;
+      pair.forEach((q,n)=>{q.position.set(n?2.3:-2.3,.45,3);q.rotation.set(0,0,n?1.57:-1.57);q.arms[n?1:0].rotation.z=(n?1:-1)*(1.6+Math.sin(time)*.1)})}else home.position.x=0;
+    if(act!=='build')splash.forEach(b=>b.material.color.set(0xffffff));
+  }});
+// tent home
+make(10,g=>{
+  const cyl=(a,b,h,c,x,y,z)=>add(g,new THREE.CylinderGeometry(a,b,h,16),c,x,y,z);
+  const flat=(geo,c,x,y,z,o=g)=>{const m=add(o,geo,c,x,y,z);m.material=new THREE.MeshBasicMaterial({color:c,fog:false});return m};
+  box(g,12,.2,11,0x8a5a3a,0,-.1,0);cyl(2.6,2.6,.04,0xb8485a,0,.03,1);
+  const wall=(w,h,x,y,z,ry,rz)=>{const m=add(g,new THREE.PlaneGeometry(w,h),0xe8d3ae,x,y,z);m.rotation.order='YXZ';m.rotation.set(0,ry,rz)};
+  wall(13,8,0,4,-5,0,0);wall(11,8.4,-5.3,3.9,0,1.57,0);wall(11,8.4,5.3,3.9,0,-1.57,0);
+  // doorway view
+  const view=flat(new THREE.PlaneGeometry(3.4,4.2),0xff8a50,-.6,2.1,-4.96),sunD=flat(new THREE.CircleGeometry(.45,24),0xffd050,-1.2,2,-4.94),moonD=flat(new THREE.CircleGeometry(.4,24),0xf4f2de,.2,0,-4.93);
+  flat(new THREE.PlaneGeometry(3.4,1.1),0x274a78,-.6,.55,-4.92);
+  [-1,1].forEach(k=>cone(g,.45,4.6,0xc9785a,-.6+k*1.9,2.3,-4.8,8));
+  // bathroom door
+  box(g,1.5,3.2,.12,0x6b4226,3,1.6,-4.9);ball(g,.09,0xf2c14e,2.5,1.6,-4.8);box(g,.6,.3,.05,0xffffff,3,2.7,-4.82);
+  // living corner
+  box(g,1.2,.6,2.6,0x3f7a6a,-4.2,.5,-1.5);box(g,.35,1.2,2.6,0x356857,-4.75,1,-1.5);[-2.3,-.7].forEach(z=>box(g,.4,.45,.6,0xf2c14e,-4.4,1.05,z));cyl(.6,.6,.12,0x6b4226,-2.8,.6,-1.5);cyl(.1,.2,.6,0x6b4226,-2.8,.3,-1.5);
+  // bed
+  box(g,3,.6,3.8,0x6b4226,2.4,.35,.6);box(g,2.8,.3,3.6,0xfff6ea,2.4,.8,.6);box(g,3,1.6,.25,0x55331d,2.4,.9,-1.35);
+  [1.75,3.05].forEach(x=>box(g,1,.22,.6,0xffffff,x,1.02,-.8));
+  const blanket=box(g,2.9,.35,2,0xd65a72,2.4,1.15,1.4);
+  // lanterns and chandelier
+  [[-4,-4],[4.4,2.8],[-3.5,2.8]].forEach(([x,z])=>{flat(new THREE.CylinderGeometry(.22,.22,.5,10),0xffb648,x,.35,z);cone(g,.35,.3,0x3a2416,x,.75,z,8)});
+  box(g,.04,2,.04,0x3a2416,0,6,-1);add(g,new THREE.TorusGeometry(.9,.06,8,32),0xd9a441,0,5,-1).rotation.x=1.57;
+  for(let k=0;k<10;k++){const a=k*.628;flat(new THREE.SphereGeometry(.12,10,8),0xffe29a,Math.cos(a)*.9,5.15,-1+Math.sin(a)*.9);ball(g,.06,0xdff6ff,Math.cos(a)*.9,4.7,-1+Math.sin(a)*.9)}
+  const warm=new THREE.PointLight(0xffab4a,1.1,16);warm.position.set(0,4.5,0);g.add(warm);
+  const him=boy(g),her=girl(g),pair=[him,her];pair.forEach(q=>q.rotation.order='YXZ');
+  const hearts=[0,1,2,3,4].map(()=>ball(g,.1,0xff4d79,0,0,0));
+  const clamp=v=>Math.min(Math.max(v,0),1),C=c=>new THREE.Color(c);
+  return t=>{const act=STORY[step].act;
+    const night=act==='evening'?clamp((t-2)/9):act==='morning'?1-clamp((t-1)/7):act==='evening2'||act==='sleep'?1:0;
+    const morning=['morning','wake','sit','hug','gift'].includes(act);
+    view.material.color.copy(C(morning?0x9fdcff:0xff8a50)).lerp(C(0x0b1640),night);
+    sunD.position.y=2.4-night*2.6;moonD.position.y=night*3.2;sunD.visible=sunD.position.y>1.2;moonD.visible=moonD.position.y>1.3;
+    warm.intensity=.5+night*.7;
+    if(t<.1){yaw=.15;pitch=.25}
+    if(act==='sleep'){yaw=t*.628;pitch=.9}
+    hearts.forEach(h=>h.visible=false);
+    pair.forEach((q,n)=>{q.legs.forEach(l=>l.visible=true);q.arms.forEach((a,m)=>a.rotation.set(0,0,(m?1:-1)*.4))});
+    if(act.startsWith('evening')){const kiss=Math.max(Math.sin(t*1.4),0);
+      pair.forEach((q,n)=>{q.position.set(n?.25:-1.25,0,1.2);q.rotation.set(n?0:kiss*.45,n?-1.57:1.57,0);q.arms[n?1:0].rotation.set(-1.4-(n?kiss*.3:0),0,0)});
+      hearts.forEach((h,i)=>{h.visible=kiss>.3;h.position.set(-.5+Math.sin(i*2)*.4,2+(t*.8+i*.3)%1.5,1.2)})}
+    else{const lying=act==='sleep'||act==='morning',up=act==='wake'?clamp((t-1)/1.5):lying?0:1;
+      pair.forEach((q,n)=>{const girlUp=n&&(act==='wake'||(act==='morning'&&t>8)),sit=girlUp?1:up;
+        q.position.set(n?2.85:1.95,1.05-sit*.45,1.2-sit*.6);q.rotation.set(-1.57*(1-sit),n?-.25*(act==='morning'?sit*3:1):.25,0);
+        q.legs.forEach(l=>l.visible=false);
+        if(lying&&!girlUp)q.arms[n?0:1].rotation.set(-1.2,0,n?-.9:.9)});
+      if(act==='wake'&&t<2){her.arms[0].rotation.set(-1.2,0,-1+Math.sin(t*12)*.3)}
+      if(act==='hug'){him.position.x=2.15;her.position.x=2.65;him.rotation.y=1.2;her.rotation.y=-1.2;pair.forEach(q=>q.arms.forEach(a=>a.rotation.x=-1.4));
+        hearts.forEach((h,i)=>{h.visible=true;h.position.set(2.4+Math.sin(i*2)*.6,2.4+(t*.7+i*.3)%1.8,.8)})}}
+    blanket.visible=true;
+    if(act==='morning'){const line=t<8?"The night turns into morning... 🌅":"Tithiiii wakes up and looks at Dhaval 🥰";if($('cap').textContent!==line)$('cap').textContent=line}
+  }});
 const sunBall=new THREE.Mesh(new THREE.SphereGeometry(4,24,24),new THREE.MeshBasicMaterial({color:0xffe066,fog:false}));scene.add(sunBall);
 const night=new THREE.Color(0x2b4080),noon=new THREE.Color(0xbfe6ff);
 function sky(d){dome.material.uniforms.d.value=d;scene.fog.color.copy(night).lerp(noon,d);
   stars.visible=moon.visible=glow.visible=d<.5;aurora.forEach(m=>{m.material.opacity=.6*(1-d);m.visible=d<1});
-  sunBall.visible=d>0;sunBall.position.set(10,8+18*d,-75);sun.intensity=.6+.4*d;lamp.visible=d<.5}
+  sunBall.visible=d>0;sunBall.position.set(10,8+18*d,-75);sun.intensity=.6+.4*d;lamp.visible=d<.5;
+  const e=cur===6&&STORY[step].act==='sunset';dome.material.uniforms.e.value=e?1:0;sunBall.material.color.set(e?0xffa040:0xffe066);sun.color.set(e?0xff9a55:0xfff2d0);
+  if(e){scene.fog.color.set(0xd9705a);stars.visible=moon.visible=glow.visible=false;aurora.forEach(m=>m.visible=false);sunBall.visible=true;sunBall.position.set(-3,Math.max(9-t*.4,1.5),-75)}}
 
 // soft moonlight shadows
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -232,9 +353,9 @@ Object.assign(sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18});
 scenes.forEach(sc=>sc.g.traverse(o=>{if(o.isMesh&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true}}));
 
 // gradient sky
-const dome=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.ShaderMaterial({uniforms:{d:{value:0}},side:THREE.BackSide,depthWrite:false,
+const dome=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.ShaderMaterial({uniforms:{d:{value:0},e:{value:0}},side:THREE.BackSide,depthWrite:false,
   vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform float d;varying float h;void main(){vec3 low=vec3(.17,.25,.50),mid=vec3(.05,.09,.27),top=vec3(.01,.02,.09);vec3 c=mix(low,mid,smoothstep(-.05,.3,h));c=mix(c,top,smoothstep(.3,.8,h));vec3 sunny=mix(vec3(.75,.9,1.),vec3(.2,.55,.95),smoothstep(0.,.5,h));gl_FragColor=vec4(mix(c,sunny,d),1.);}'}));
+  fragmentShader:'uniform float d;uniform float e;varying float h;void main(){vec3 low=vec3(.17,.25,.50),mid=vec3(.05,.09,.27),top=vec3(.01,.02,.09);vec3 c=mix(low,mid,smoothstep(-.05,.3,h));c=mix(c,top,smoothstep(.3,.8,h));vec3 sunny=mix(vec3(.75,.9,1.),vec3(.2,.55,.95),smoothstep(0.,.5,h));vec3 dusk=mix(vec3(1.,.55,.25),mix(vec3(.85,.3,.45),vec3(.2,.12,.4),smoothstep(.12,.55,h)),smoothstep(0.,.18,h));gl_FragColor=vec4(mix(mix(c,sunny,d),dusk,e),1.);}'}));
 dome.renderOrder=-1;scene.add(dome);scene.fog.color.set(0x2b4080);
 
 // northern lights
@@ -254,7 +375,7 @@ let age=0,step=0,t=0,yaw=.3,pitch=.2,zoom=1,cur=-1;
 function go(i){
   const restart=i===0; step=i; const s=STORY[i];
   if(s.scene!==cur||restart){age=0;ren.domElement.animate([{opacity:0},{opacity:1}],900);if(cur>=0)scenes[cur].g.visible=false;cur=s.scene;scenes[cur].g.visible=true;yaw=.3;zoom=1}
-  if(!s.end) t=0;
+  t=0; if(s.letter) letter();
   $('cap').textContent=s.text; $('btns').innerHTML='';
   $('ui').classList.toggle('end',!!(s.end||s.photo));
   if(s.photo){const img=new Image();img.src=s.photo;img.alt='Add photo1.jpeg to the date folder';$('cap').prepend(img)}
@@ -277,7 +398,7 @@ go(0);
 const clock=new THREE.Clock();
 (function loop(){requestAnimationFrame(loop);
   const dt=Math.min(clock.getDelta(),.05);t+=dt;age+=dt;shimmer(clock.elapsedTime);lamp.intensity=1+Math.sin(clock.elapsedTime*9)*.08;
-  scenes[cur].tick(t,dt);sky(cur===5?scenes[5].tick.day||0:cur===6?1:0);
+  scenes[cur].tick(t,dt);sky(cur===5?scenes[5].tick.day||0:cur===6&&STORY[step].act!=='sunset'?1:0);
   if(!$('btns').firstChild&&t>(STORY[step].wait||.5))buttons();
   const r=scenes[cur].dist*zoom*Math.max(1,.75/cam.aspect)*(1+.5*Math.exp(-age*1.3));
   cam.position.set(Math.sin(yaw+Math.sin(age*.2)*.18)*Math.cos(pitch)*r,1.5+Math.sin(pitch)*r,Math.cos(yaw+Math.sin(age*.2)*.18)*Math.cos(pitch)*r);
@@ -286,14 +407,14 @@ const clock=new THREE.Clock();
 
 // ===== SANTA'S OPENING TALK (edit the words between the ` marks) =====
 const INTRO = [
-  {text:`MERRY CHRISTMAS GIRL!!! , Ohhh sorry I meann Princess.... ,,, Princess TITHIII!!!❤️🥰 ... that's what he called youu.... PRINCESS!!`, btn:"Merry Christmas SANTA🎅!!"},
-  {text:`Merry Christmas!!!🎄❤️ ... Well, YOU do look like a PRINCESS!!! A very beautiful and CUTE princess🫶❤️. I thought the boy called you Princess out of love and affection for youuu! ❤️ ... BUT YOU REALLLYY DO LOOK LIKE A PRINCESS!!!!❤️👸`, btn:"Next"},
-  {text:`Now i can see, why he Loves you so muchh , and Princess girll!! i think he really is obsessed with you , and he really LOVES YOUU A LOT!!!❤️❤️❤️`, btn:"Next"},
-  {text:`Anywaysss, the boyyy requested something from me... I mean, YOUR BOYYY ❤️ requested my sleigh! 🛷🦌 for youuu...
+  {text:`MERRY CHRISTMAS TITHII!!! , Ohhh sorry I meann Princess.... ,,, Princess TITHIII!!!❤️🥰 ... that's what he called youu.... PRINCESS!!`, btn:"Merry Christmas SANTA🎅!!"},
+  {text:`Merry Christmas!!!🎄❤️ ... Well, YOU do look like a PRINCESS!!! A very beautiful and CUTE princess🫶❤️. I thought Dhaval called you Princess out of love and affection for youuu! ❤️ ... BUT YOU REALLLYY DO LOOK LIKE A PRINCESS!!!!❤️👸`, btn:"Next"},
+  {text:`Now i can see, why he Loves you so muchh , and Princess Tithii!! i think he really is obsessed with you , and he really LOVES YOUU A LOT!!!❤️❤️❤️`, btn:"Next"},
+  {text:`Anywaysss, Dhavalll requested something from me... I mean, YOUR DHAVALLL ❤️ requested my sleigh! 🛷🦌 for youuu...
 
 At first, I didn't agree to his request, but after seeing his true determination and how much he loves youuu🫶, I finally agreed!!!!
 
-Sooo, PRINCESS GIRLLLL!!! Would you like to come to my place, which people believe to be my home... THE NORTH POLEEEEE!!! 🎅❄️
+Sooo, PRINCESS TITHIII!!! Would you like to come to my place, which people believe to be my home... THE NORTH POLEEEEE!!! 🎅❄️
 
 Would you like to come there PRINCESS?!?! ❤️👸`, ask:true}
 ];
@@ -332,3 +453,63 @@ function intro(i){
 intro(0);
 
 css.textContent+=`#cap{white-space:pre-line;max-height:45vh;overflow-y:auto}#cap img{display:block;margin:0 auto 10px;max-width:100%;max-height:36vh;border-radius:14px}`;
+
+// ===== THE LETTER (edit the words here) =====
+const LETTER = `My dearest Babbbyyyy!!!! MY PRINCESS, MY LOVEEE!!!! ❤️❤️❤️
+MERRRYYYY CHRISTMASSSS, MY LOVE!!! 🎅🏻🎄❤️
+Youuu knowww, this time I don't want any Christmas presents or gifts because I already have YOUUU in my lifeee!!! 🥹❤️ And honestly, no gift in this entire world could ever compare to you. You are the biggest blessing, the most beautiful part of my life, and my favourite person in this whole wide world..... MY EVERYTHINGGGG!!! ❤️
+Thank youuu so much for making me feel loved, understood and cared for. 🫶🏻✨ Thank you for laughing with me, entertaining my childish side, likee with my silly things and making even the most ordinary moments feel special. Sometimes I wonder if you even realise how much happiness your little things bring into my life.🥰🥰
+I genuinely LOVE seeing you happy. Like, genuinely happy😊 When you laugh, when you feel loved because of something I have done, or when I do something stupid to keep that beautiful smile on your face, there is this unexplainable happiness inside me. It's like seeing you happy makes my entire day better.
+
+Sometimes I just sit and think about our 9th class days. 🥹
+That little classroom, where I first met you. Who would have thought that a simple Hiii and Good Morning would eventually turn into this beautiful journey? From those initial conversations to becoming such an important part of each others lives, from knowing you as just another person to calling you MY LOVE OF MY LIFE🧬 MY GIRLFRIEND, MY PRINCESS and MY WHOLE WORLD🌎❤️
+Agar kisi ne muje kaha thaa tera and Tithii kaa ye sab hogaa , I would have not believed them at that point... BUTTTTT here we areee🥰🥰🥰.....
+
+And you know whattt? I still LOVE those little things I do for you.
+Like waking you up every morning just because I want to hear your voice. <3 ,, even when I have slept just an hour before, pata nahi kaise, I still wake up just to call you and wake you up 😂❤️ I don't even have a proper explanation for it. Pata nahi, bas mann karta hai. Hearing your voice, talking to you for those few minutes, and knowing that I've started my day with you just feels right.
+Even when I'm exhausted, sleepy or completely drained, I somehow still find myself texting you, checking on you or helping you out with whatever you need. Not because I have to, but because I WANT TO. Because even on my busiest days, you're someone I naturally make time for. And honestly, I never want you to feel like you're alone when you have me by your side. ❤️
+I LOVEEE YOU SOOO MUCHHH, MY GIRLLLL!!! 🥹❤️
+Like Mujee nhii chaiyee giftsss wageraa. I just want US. I want to build many more little homes with you, just like we did earlier in this website 😋🏡❤️ I want to chase more sunsets just like we didd<3 ❤️, explore different cities, visit new cafés and restaurants, take random pictures justt likee wee diddd<3💗 , Sleeping next to youuu [ PLEASE GODD] waking up beside youuu and specially byy YOUUUU ( AHHHH!!!!!🧿🧿), annoying you, making you laugh, stealing your attention and , laugh over the smallest things and have those long conversations where we forget about everything else. ... FAVVV
+
+THISS IS HOW I WANNA SPENDD MY... EVERYYYYDAYYYY 🥹❤️
+
+I hope I make you feel as loved, special and precious... And I hope that whenever you look back at us, you feel that you have been genuinely loved, cared for and appreciated. Because you deserve all of that and so much more. ❤️🧿
+I LOVE YOUUU, MY PRINCESS!!!❤️❤️❤️
+
+Today, tomorrow, on Christmas, on every ordinary Monday, on every difficult day and on all the beautiful days waiting for us.
+TODAY AND ALWAYS. ❤️❤️❤️
+Merry Christmas once again, my babyyyy!!! 🎅🏻🎄
+YOURS,
+DHAVALLLLLL ❤️`;
+const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap';document.head.append(font);
+css.textContent+=`#letter{position:fixed;inset:0;z-index:30;overflow-y:auto;background:#3a1420ee;padding:16px}
+#paper{max-width:480px;margin:auto;background:#fff8e8;color:#4a2030;border-radius:14px;padding:20px 14px;font:1.45rem/1.5 'Dancing Script',cursive;text-align:center}
+.pic{width:42%;background:#fff;padding:6px 6px 18px;box-shadow:0 4px 12px #0004;margin-bottom:14px}.pic img{width:100%;display:block}
+.l{float:left;transform:rotate(-7deg);margin-right:10px}.r{float:right;transform:rotate(7deg);margin-left:10px}`;
+function letter(){
+  const bg=document.createElement('div');bg.id='letter';
+  const paper=document.createElement('div');paper.id='paper';bg.append(paper);
+  const lines=LETTER.split('\n').filter(x=>x.trim());
+  const spots=[0,1,3,5,7,9,11,13,15,18];
+  lines.forEach((line,i)=>{const n=spots.indexOf(i);
+    if(n>=0){const d=document.createElement('div');d.className='pic '+(n%2?'r':'l');d.innerHTML=`<img src="photo${n+2}.jpeg" alt="photo${n+2}">`;paper.append(d)}
+    const p=document.createElement('p');p.textContent=line;paper.append(p)});
+  const b=document.createElement('button');b.textContent='The End ❤️';b.style.clear='both';
+  b.onclick=()=>{bg.remove();intro(0)};paper.append(b);
+  document.body.append(bg);
+}
+css.textContent+=`#paper{font-size:1.25rem;padding:20px 14px}#paper p{margin:0 0 14px}.pic{width:40%}.l{clear:left}.r{clear:right}`;
+
+// sunset: Dhaval draws a heart, seen from a drone view (wait, draw, "For youu", then drone)
+{const g=scenes[6].g,[him,her]=g.children.filter(o=>o.legs),art=group(g),dots=[],base=scenes[6].tick;
+for(let i=0;i<90;i++){const a=i/90*6.283;dots.push(ball(art,.08,0x6e4520,.15*16*Math.sin(a)**3,.05,1.5-.15*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))))}
+const names=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.85),new THREE.MeshBasicMaterial({transparent:true,map:tex(512,x=>{x.fillStyle='#4a2a10';x.font='bold 60px cursive';x.textAlign='center';x.scale(1,4);x.fillText('Tithii ♥ Dhaval',256,82)})}));
+names.rotation.x=-1.57;names.position.set(0,.07,1.4);art.add(names);
+const s=STORY.find(x=>x.act==='sunset'),words=s.text;s.wait=20;
+scenes[6].tick=(t,dt)=>{base(t,dt);art.visible=STORY[step].act==='sunset';if(!art.visible)return;
+  const n=Math.min(Math.max((t-5)/7,0),1),a=n*6.283;
+  dots.forEach((d,i)=>d.visible=i<n*90);names.visible=t>11.5;
+  if(t>5){him.position.set(n<1?2.6*Math.sin(a)**3:-2.8,0,n<1?1.5-2.4*Math.cos(a):2);him.rotation.set(n<1?.4:0,n<1?a:.8,0);him.arms[1].rotation.set(n<1?-.9:0,0,.4)}
+  if(t>7.5){her.position.set(2.9,0,2.6);her.rotation.set(0,-.8,0)}
+  const up=Math.min(Math.max((t-15)/3,0),1);pitch=.3+up*.9;yaw=up*Math.sin((t-15)*.3)*.5;scenes[6].dist=12;
+  const line=t<5?"Watching the sunset together... 🌅":t<12?"Dhaval is drawing something in the sand... ✏️":t<15?"Dhaval: For youu ❤️":t<19?"❤️":words;if($('cap').textContent!==line)$('cap').textContent=line}}
